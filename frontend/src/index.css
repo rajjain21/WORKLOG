@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite: #101110;
+  --color-graphite-card: #191C19;
+  --color-graphite-border: #252A24;
+  --color-lime-acid: #B5E853;
+  --color-lime-soft: #D9F99D;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #101110;
+    color: #F4F7F4;
+  }
+
+  body {
+    background-color: #101110;
+    color: #F4F7F4;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+    background-color: #101110;
+    color: #F4F7F4;
+  }
+}
+
+/* Staggered Bento Grid Tile Entrance & Directional Orientation Fills */
+@keyframes bentoTileIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Horizontal tiles fill Left -> Right */
+@keyframes bentoFillLTR {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0 round 1rem);
+    transform: translate3d(-18px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 1rem);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Vertical tiles fill Bottom -> Top */
+@keyframes bentoFillBTT {
+  0% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0 round 1rem);
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 1rem);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Inner objects inside Bento tiles appear sequentially after tile fills */
+@keyframes bentoObjectRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes bentoObjectSlideRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Login Bento Assembly Overlay (cover -> hold -> part) */
+@keyframes bentoPanelSlideLeft {
+  0% {
+    transform: translate3d(-105%, 0, 0);
+  }
+  38%, 62% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-105%, 0, 0);
+  }
+}
+
+@keyframes bentoPanelSlideRight {
+  0% {
+    transform: translate3d(105%, 0, 0);
+  }
+  38%, 62% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(105%, 0, 0);
+  }
+}
+
+@keyframes bentoPanelDropTop {
+  0% {
+    transform: translate3d(0, -105%, 0);
+  }
+  38%, 62% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -105%, 0);
+  }
+}
+
+@keyframes bentoPanelRiseBottom {
+  0% {
+    transform: translate3d(0, 105%, 0);
+  }
+  38%, 62% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes bentoCenterBadge {
+  0%, 18% {
+    opacity: 0;
+    transform: scale(0.88) translate3d(0, 14px, 0);
+  }
+  38%, 64% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06) translate3d(0, -14px, 0);
+  }
+}
+
+/* Logout Diagonal Splash: Enter from Bottom-Left -> Hold -> Exit to Top-Right */
+@keyframes splashDiagonalBLtoTR {
+  0% {
+    transform: translate3d(-115%, 115%, 0);
+  }
+  34%, 66% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(115%, -115%, 0);
+  }
+}
+
+@keyframes splashRibbonBLtoTR {
+  0% {
+    transform: translate3d(-125%, 125%, 0);
+  }
+  30%, 62% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(125%, -125%, 0);
+  }
+}
+
+/* Opposing Up & Down Parallax Layers during Splash */
+@keyframes parallaxDriftUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+  }
+  34% {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(0, -18px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -56px, 0);
+  }
+}
+
+@keyframes parallaxDriftDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -44px, 0);
+  }
+  34% {
+    opacity: 1;
+    transform: translate3d(0, -12px, 0);
+  }
+  66% {
+    opacity: 1;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 52px, 0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-bento-in {
+  animation: bentoTileIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bento-ltr {
+  animation: bentoFillLTR 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bento-btt {
+  animation: bentoFillBTT 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-obj-rise {
+  animation: bentoObjectRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-obj-ltr {
+  animation: bentoObjectSlideRight 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bento-in,
+  .animate-bento-ltr,
+  .animate-bento-btt,
+  .animate-obj-rise,
+  .animate-obj-ltr,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
